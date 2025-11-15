@@ -1,0 +1,49 @@
+# Gruvbox Light Color Scheme for colorls
+# Based on: https://github.com/morhetz/gruvbox
+
+# Main Colors
+unrecognized_file: "#3c3836"  # gruvbox light fg
+recognized_file:   "#b57614"  # gruvbox light yellow
+executable_file:   "#79740e"  # gruvbox light green
+dir:               "#076678"  # gruvbox light blue
+
+# Link
+dead_link: "#9d0006"  # gruvbox light red
+link:      "#427b58"  # gruvbox light aqua
+
+# Special files
+socket:    "#79740e"  # gruvbox light green
+blockdev:  "#8f3f71"  # gruvbox light purple
+chardev:   "#8f3f71"  # gruvbox light purple
+
+# Access Modes
+write:     "#b57614"  # gruvbox light yellow
+read:      "#79740e"  # gruvbox light green
+exec:      "#af3a03"  # gruvbox light orange
+no_access: "#9d0006"  # gruvbox light red
+
+# Age
+day_old:     "#427b58"  # gruvbox light aqua
+hour_old:    "#79740e"  # gruvbox light green
+no_modifier: "#427b58"  # gruvbox light aqua
+
+# File Size
+file_large:  "#af3a03"  # gruvbox light orange
+file_medium: "#b57614"  # gruvbox light yellow
+file_small:  "#d79921"  # gruvbox yellow
+
+# Random
+report: "#3c3836"  # gruvbox light fg
+user:   "#b57614"  # gruvbox light yellow
+tree:   "#7c6f64"  # gruvbox light gray
+empty:  "#d79921"  # gruvbox yellow
+error:  "#9d0006"  # gruvbox light red
+normal: "#3c3836"  # gruvbox light fg
+inode:  "#8f3f71"  # gruvbox light purple
+
+# Git
+addition:     "#79740e"  # gruvbox light green
+modification: "#b57614"  # gruvbox light yellow
+deletion:     "#9d0006"  # gruvbox light red
+untracked:    "#af3a03"  # gruvbox light orange
+unchanged:    "#427b58"  # gruvbox light aqua

@@ -1,0 +1,9 @@
+# Swap files
+*.swp
+*.swo
+
+# Undo history
+*~
+
+# Note: lazy-lock.json should be committed to git for reproducible builds
+# It ensures the same plugin versions across different machines

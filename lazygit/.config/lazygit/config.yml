@@ -1,0 +1,56 @@
+gui:
+  # Disable commit graph
+  nerdFontsVersion: "3"
+  border: rounded
+
+  # Disable warnings (except amend)
+  skipAmendWarning: false
+  skipDiscardChangeWarning: true
+  skipStashWarning: true
+  skipNoStagedFilesWarning: true
+  skipRewordInEditorWarning: true
+
+  # Show file change statistics
+  showNumstatInFilesView: true
+
+  # UI settings
+  showFileTree: true
+  commitHashLength: 8
+  commitAuthorShortLength: 0 # Hide author names
+  wrapLinesInStagingView: true
+  useHunkModeInStagingView: true
+
+git:
+  # Auto-update settings
+  autoFetch: true
+  autoRefresh: true
+  autoForwardBranches: onlyMainBranches
+
+  # Main branches
+  mainBranches:
+    - main
+    - develop
+
+  # Log settings - disable graph
+  log:
+    order: date-order
+    showGraph: never
+    showWholeGraph: false
+
+  # Commit settings
+  commit:
+    autoWrapCommitMessage: true
+    autoWrapWidth: 72
+
+  # Disable emoji parsing
+  parseEmoji: false
+
+# Disable startup popups
+disableStartupPopups: true
+
+# Don't ask for confirmation on quit
+confirmOnQuit: false
+
+# Editor
+os:
+  editPreset: "nvim"
