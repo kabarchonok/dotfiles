@@ -49,3 +49,7 @@ vim.keymap.set("n", "<leader>fC", function()
 	end
 	require("fzf-lua").live_grep({ cwd = vim.fn.expand("%:p:h") })
 end, { desc = "Grep in current directory" })
+
+vim.keymap.set({ "n", "x" }, "<leader>ca", function()
+	require("tiny-code-action").code_action()
+end, { noremap = true, silent = true })
