@@ -1,4 +1,5 @@
 -- Basic Neovim settings
+vim.opt.autoread = true
 
 -- Line numbers
 vim.opt.number = true
@@ -17,7 +18,7 @@ vim.opt.smartcase = true
 
 -- UI settings
 vim.opt.cursorline = true
-vim.opt.signcolumn = 'yes'
+vim.opt.signcolumn = "yes"
 
 -- Split windows
 vim.opt.splitright = true
