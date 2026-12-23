@@ -29,50 +29,40 @@ brew install --cask font-jetbrains-mono-nerd-font
 
 #### ZSH (`zsh/`)
 
-- **Oh My Zsh** - ZSH configuration framework
-- **Gruvbox theme** - Color scheme for ZSH
-- **zsh-syntax-highlighting** - Syntax highlighting plugin
-- **zsh-autosuggestions** - Auto-suggestions plugin
-- **fnm** - Fast Node Manager (optional)
-
-```bash
-# Install Oh My Zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-# Install Gruvbox theme
-curl -L https://raw.githubusercontent.com/sbugzu/gruvbox-zsh/master/gruvbox.zsh-theme -o ~/.oh-my-zsh/custom/themes/gruvbox.zsh-theme
-
-# Install plugins
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-
-# Install fnm (optional, for Node.js version management)
-brew install fnm
-```
-
-#### Colorls (`colorls/`)
-
-- **Ruby** - Programming language
-- **colorls gem** - Enhanced ls with colors and icons
-- **Nerd Font** - Required for icons to display correctly
+- **zsh**, **git**, **make**, **curl** - required; Oh My Zsh is not used
+- **fnm** - optional, enabled only when installed
 
 ```bash
 # macOS
-brew install ruby
-gem install colorls
+brew install stow
 
-# Install a Nerd Font (if not already installed)
-brew tap homebrew/cask-fonts
-brew install --cask font-jetbrains-mono-nerd-font
+# Debian / Ubuntu
+sudo apt install zsh stow make git curl
+chsh -s "$(command -v zsh)"
 ```
 
-**Important:** After installing, configure your terminal to use a Nerd Font for icons to display properly.
+#### Git, Lazygit, bat (`git/`, `lazygit/`, `bat/`)
+
+- **git-delta** - diff pager; without it git falls back to `less`
+- **lazygit** - its diff view needs delta and the theme/syntax from `bat/`
+- **bat** - builds the cache that delta reads them from (`make install` does it)
+
+```bash
+brew install git-delta lazygit bat
+```
+
+Name, email and signing key are per machine, in `~/.gitconfig.local` (not in git).
+Repositories in `~/hb-projects` also read `~/.gitconfig-hb`.
 
 ## Usage
 
 ```bash
-# Install all packages
+# Zsh plugins + all packages + fff MCP server
 make install
+
+# Only zsh plugins / only fff
+make plugins
+make fff
 
 # Remove all symlinks
 make uninstall
@@ -87,53 +77,26 @@ stow -D <package-name>
 stow -R <package-name>
 ```
 
-## Colorls Gruvbox Theme
+## ZSH
 
-Custom Gruvbox color scheme for [colorls](https://github.com/athityakumar/colorls).
+The same prompt, completion and key bindings on macOS and Linux:
 
-Both dark and light variants are included:
+- **`.zshrc`** - shared config, versioned here
+- **`.p10k.zsh`** - Powerlevel10k prompt, versioned here
+- **`~/.zshrc.local`** - this machine only (extra `PATH`, tokens, hooks), **not in git**, sourced last
 
-- `dark_colors.yaml` - Gruvbox Dark
-- `light_colors.yaml` - Gruvbox Light
+`make plugins` puts Powerlevel10k, zsh-autosuggestions and zsh-syntax-highlighting into
+`~/.local/share/zsh/plugins` at the versions pinned in the `Makefile`. To update, change the version and rerun it.
 
-## ZSH Modular Configuration
+Stow never overwrites files. If the machine already has its own `~/.zshrc` or `~/.p10k.zsh`, rename them
+before `make install` and move the machine-specific lines to `~/.zshrc.local`.
 
-The ZSH configuration uses a modular approach:
+## fff
 
-- **`.zshrc`** - Stays local on your machine (Oh My Zsh installation, machine-specific settings)
-- **`.zshrc.local`** - Managed in dotfiles, contains portable configurations synced across machines
-
-The main `.zshrc` sources `.zshrc.local` at the end, allowing you to:
-
-- Keep personal configurations in version control
-- Maintain machine-specific settings locally
-- Add new aliases/functions to `.zshrc.local` and sync across machines
-
-### Setup Instructions
-
-1. **Add the sourcing line to your local `.zshrc`:**
-
-```bash
-echo '[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local' >> ~/.zshrc
-```
-
-2. **Reload your shell:**
-
-```bash
-source ~/.zshrc
-```
-
-### What's Included in `.zshrc.local`
-
-- **Environment Variables**: `XDG_CONFIG_HOME` (for lazygit and other XDG-compliant apps)
-- **Oh My Zsh Theme**: Gruvbox theme configuration
-- **Oh My Zsh Plugins**: git, zsh-syntax-highlighting, zsh-autosuggestions
-- **Ruby Environment**: Homebrew Ruby and gem paths
-- **Node.js Environment**: fnm (Fast Node Manager) setup
-- **Aliases**: colorls with Gruvbox theme
+`make fff` installs the [fff](https://github.com/dmtrKovalenko/fff) MCP server to `~/.local/bin/fff-mcp`
+and registers it in Claude Code and Codex if they are installed.
 
 ## Resources
 
 - [GNU Stow Manual](https://www.gnu.org/software/stow/manual/stow.html)
 - [Managing Dotfiles with GNU Stow](https://systemcrafters.net/managing-your-dotfiles/using-gnu-stow/)
-- [Gruvbox Color Scheme](https://github.com/morhetz/gruvbox)
