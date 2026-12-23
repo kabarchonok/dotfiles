@@ -1,20 +1,19 @@
 [include]
   path = ~/.gitconfig.local
 
-[includeIf "gitdir:~/ga-projects/"]
-  path = ~/ga-projects/.gitconfig
-
 [column]
         ui = auto
 [branch]
         sort = -committerdate
 [tag]
-        sort = version:rename
+        sort = version:refname
 [init]
         defaultBranch = main
 [diff]
-        algorith = histogram
+        algorithm = histogram
         renames = true
+        colorMoved = default
+        colorMovedWS = allow-indentation-change
 [push]
         default = simple
         autoSetupRemote = true
@@ -36,5 +35,55 @@
         updateRefs = true
 [merge]
         conflictstyle = zdiff3
+        tool = nvimdiff
+[mergetool]
+        keepBackup = false
+        prompt = false
+[core]
+        # git must also work on a fresh machine without delta
+        pager = "if command -v delta >/dev/null; then delta; else less; fi"
+[interactive]
+        diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+    navigate = true
+    dark = true
+    features = decorations line-numbers
+    syntax-theme = Monokai Extended
+    line-numbers = true
+    side-by-side = false   # lazygit's panel is narrow, side-by-side would hurt readability
+[delta "decorations"]
+    file-style = bold yellow ul
+    hunk-header-decoration-style = cyan box
+# Zed "New Darcula Darker" colors; enabled in lazygit via --features
+[delta "zed"]
+    file-style = bold "#dedede"
+    file-decoration-style = "#3c3c3c" ul
+    hunk-header-style = line-number syntax
+    hunk-header-file-style = "#7a7a7a"
+    hunk-header-line-number-style = "#7a7a7a"
+    hunk-header-decoration-style = "#3c3c3c" box
+    line-numbers-left-style = "#3c3c3c"
+    line-numbers-right-style = "#3c3c3c"
+    line-numbers-zero-style = "#676975"
+    line-numbers-minus-style = "#a62911"
+    line-numbers-plus-style = "#50ff9f"
+    minus-style = syntax "#2d1512"
+    minus-emph-style = syntax "#5a2219"
+    plus-style = syntax "#15291c"
+    plus-emph-style = syntax "#22482f"
+    # moved code (diff.colorMoved): muted backgrounds instead of magenta/cyan
+    map-styles = bold purple => syntax "#2a2238", bold blue => syntax "#2a2238", bold cyan => syntax "#1c2a36", bold yellow => syntax "#1c2a36"
+# Zed "New Darcula Darker" palette for what git colors itself:
+# frag also covers `gpg: Good signature` lines (log.showSignature), commit is the commit header,
+# new/old are the pluses/minuses in diffstat
+[color "diff"]
+    frag = "#676975"
+    commit = "#f0be6e"
+    new = "#63945c"
+    old = "#d9573f"
 [pull]
         rebase = true
+[includeIf "gitdir:~/hb-projects/"]
+	path = ~/.gitconfig-hb
+[log]
+	showSignature = false

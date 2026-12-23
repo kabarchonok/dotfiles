@@ -1,0 +1,23 @@
+%YAML 1.2
+---
+# Vue SFC for delta/lazygit: delta highlights a hunk without the rest of the file,
+# so the default is TypeScript (not HTML, as in the built-in Vue syntax).
+# Lines that look like markup (<tag, </tag, {{ ) are HTML; <style> is SCSS.
+name: Vue (TS)
+file_extensions: [vue]
+scope: source.vue.ts
+contexts:
+  main:
+    - match: '(?=^\s*<style\b)'
+      push: style
+    - match: '(?=^\s*(</?[A-Za-z][\w.-]*(\s|/?>|$)|\{\{))'
+      embed: scope:text.html.basic
+      escape: '$'
+    - include: scope:source.ts
+  style:
+    - match: '^\s*</style>'
+      scope: meta.tag.style.end.html
+      pop: true
+    - match: '^\s*<style[^>]*>'
+      scope: meta.tag.style.begin.html
+    - include: scope:source.scss

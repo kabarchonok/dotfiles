@@ -1,56 +1,122 @@
 gui:
-  # Disable commit graph
   nerdFontsVersion: "3"
   border: rounded
-
+  mouseEvents: false # also hides Donate / Ask Question at the bottom
   # Disable warnings (except amend)
   skipAmendWarning: false
   skipDiscardChangeWarning: true
   skipStashWarning: true
   skipNoStagedFilesWarning: true
   skipRewordInEditorWarning: true
-
   # Show file change statistics
   showNumstatInFilesView: true
-
   # UI settings
   showFileTree: true
   commitHashLength: 8
   commitAuthorShortLength: 0 # Hide author names
-  wrapLinesInStagingView: true
-  useHunkModeInStagingView: true
-
+  wrapLinesInDiffView: false # no wrapping, it breaks alignment
+  useHunkModeInDiffView: false # line by line by default, shows exactly what changes (`a` toggles hunk mode)
+  # Theme matching Zed "New Darcula Darker" (dark terminal background only)
+  darkTheme:
+    activeBorderColor:
+      - "#dedede"
+      - bold
+    inactiveBorderColor:
+      - "#3c3c3c"
+    optionsTextColor:
+      - "#7a7a7a"
+    selectedLineBgColor:
+      - "#383838"
+    cherryPickedCommitBgColor:
+      - "#937dff"
+    cherryPickedCommitFgColor:
+      - "#1c1c1c"
+    unstagedChangesColor:
+      - "#d9573f"
+    defaultFgColor:
+      - "#dedede"
+    searchingActiveBorderColor:
+      - "#f0be6e"
 git:
   # Auto-update settings
   autoFetch: true
   autoRefresh: true
   autoForwardBranches: onlyMainBranches
-
   # Main branches
   mainBranches:
     - main
     - develop
-
-  # Log settings - disable graph
+  # Log settings
   log:
     order: date-order
-    showGraph: never
+    showGraph: always
     showWholeGraph: false
-
   # Commit settings
   commit:
     autoWrapCommitMessage: true
     autoWrapWidth: 72
-
+  overrideGpg: true
   # Disable emoji parsing
   parseEmoji: false
-
+  # Delta pager: explicitly disable side-by-side for lazygit's main panel
+  # (it is narrow, side-by-side squeezes everything). Other styles
+  # come from the [delta] section in ~/.gitconfig.
+  # Highlighting: themes/syntaxes from ~/.config/bat (after edits: `bat cache --build`).
+  # .vue → bat/syntaxes/VueTS: delta colors a hunk without file context, the built-in Vue (HTML) lost <script>.
+  diffRenderers:
+    - colorArg: always
+      command: delta --{{colorScheme}} --paging=never --syntax-theme="New Darcula Darker" --features="decorations line-numbers zed"
+  # Merge settings
+  merging:
+    manualCommit: false
+    args: ""
 # Disable startup popups
 disableStartupPopups: true
-
 # Don't ask for confirmation on quit
 confirmOnQuit: false
-
 # Editor
 os:
-  editPreset: "nvim"
+  editPreset: "zed"
+customCommands:
+  # Open a conflicted (or any) file in Zed, which has a great inline conflict UI
+  # with Accept ours / Accept theirs / Accept both buttons right in the editor.
+  - key: "Z"
+    command: "zed --wait {{.SelectedFile.Name}}"
+    context: "files"
+    description: "Open in Zed (inline conflict UI)"
+    loadingText: "Opening in Zed..."
+    output: terminal
+  # Open a file in Zed at a specific line from the commit/diff view
+  - key: "Z"
+    command: "zed {{.SelectedCommitFile.Name}}"
+    context: "commitFiles"
+    description: "Open in Zed"
+    loadingText: "Opening in Zed..."
+    output: terminal
+  # Full 3-way merge in nvimdiff (when you need side-by-side ancestor/ours/theirs)
+  - key: "M"
+    command: "git mergetool --no-prompt -- {{.SelectedFile.Name}}"
+    context: "files"
+    description: "Open merge tool (nvimdiff 3-way)"
+    loadingText: "Opening merge tool..."
+    output: terminal
+  # Quick accept ours
+  - key: "<c-o>"
+    command: "git checkout --ours -- {{.SelectedFile.Name}} && git add {{.SelectedFile.Name}}"
+    context: "files"
+    description: "Accept ours (resolve conflict)"
+    loadingText: "Accepting ours..."
+  # Quick accept theirs
+  - key: "<c-t>"
+    command: "git checkout --theirs -- {{.SelectedFile.Name}} && git add {{.SelectedFile.Name}}"
+    context: "files"
+    description: "Accept theirs (resolve conflict)"
+    loadingText: "Accepting theirs..."
+  # View a conflicted file through delta with zdiff3 highlighting
+  # (press `<c-d>` on a conflicted file to get the delta view)
+  - key: "<c-d>"
+    command: "git diff --no-color {{.SelectedFile.Name}} | delta --paging=always --syntax-theme=gruvbox-dark"
+    context: "files"
+    description: "View conflict in delta"
+    loadingText: "Rendering with delta..."
+    output: terminal
